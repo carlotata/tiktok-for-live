@@ -1,0 +1,151 @@
+# 🦆 Country Duck Race — TikTok LIVE Game 🌏
+
+A real-time duck racing game powered by TikTok LIVE. Viewers send gifts or type chat commands to boost their country's duck across the river — first to the finish line wins!
+
+---
+
+## 🎮 How It Works
+
+Seven country ducks race across a river in real time. Each duck has a dedicated TikTok gift and chat command. Viewers boost their duck's progress by sending gifts (+5%) or typing chat commands (+0.3%). The first duck to reach the finish line wins the round, and a new race begins automatically.
+
+The game also uses **geolocation data** from TikTok to automatically assign viewers to their nearest supported country, adding passive momentum from the audience.
+
+---
+
+## 🌍 Countries & Boost Controls
+
+| Flag | Country | Gift Name | Gift ID | Chat Command | Boost |
+|---|---|---|---|---|---|
+| 🇵🇭 | Philippines | Bibingka | 16757 | `/ph` `/philippines` `/pilipinas` | +5% |
+| 🇺🇸 | USA | Fire | 5583 | `/us` `/usa` `/america` | +5% |
+| 🇮🇩 | Indonesia | Rose | 5655 | `/id` `/indonesia` | +5% |
+| 🇧🇷 | Brazil | Ice Cream Cone | 5827 | `/br` `/brazil` `/brasil` | +5% |
+| 🇮🇳 | India | GG | 6064 | `/in` `/india` | +5% |
+| 🇲🇾 | Malaysia | You're Awesome | 15232 | `/my` `/malaysia` | +5% |
+| 🇯🇵 | Japan | TikTok | 5269 | `/jp` `/japan` `/jpn` | +5% |
+
+Chat commands must be prefixed with `/` (e.g., `/ph` to boost Philippines).
+
+---
+
+## ✨ Features
+
+- Real-time TikTok LIVE integration via a local WebSocket bridge
+- 7 animated country ducks with bobbing and waddling animations, boost flash effects, and a celebration animation for the winner
+- Dynamic momentum system — ducks surge, slow down, and make comebacks to keep races exciting
+- Surge banners announce dramatic overtakes mid-race
+- Gift boost buttons in the panel for manual testing or host overrides
+- Live feed showing who boosted which country and by how much
+- Win board tracking total wins per country across all rounds, with 🥇🥈🥉 medals
+- Auto-restart — after a winner is declared, the next race begins in 3 seconds
+- Responsive layout for both desktop and mobile
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend:** HTML, Vanilla JavaScript, CSS, Tailwind CSS v4
+- **Backend:** Node.js with [`tiktok-live-connector`](https://github.com/zerodytrash/TikTok-Live-Connector) and `ws` (WebSocket server)
+
+---
+
+## 📦 Installation
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) v16 or higher
+- A TikTok account that is **currently live** to connect to
+
+### Steps
+
+1. **Clone the repository**
+
+   ```bash
+   git clone https://github.com/carlotata/DuckRaceGame-TikTokLive.git
+   cd DuckRaceGame-TikTokLive
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   npm install
+   ```
+
+3. **Build Tailwind CSS** (required for styling)
+
+   ```bash
+   npm run build
+   ```
+
+   Or watch for changes during development:
+
+   ```bash
+   npm run dev
+   ```
+
+4. **Start the WebSocket bridge server**
+
+   ```bash
+   node server.js
+   ```
+
+   The server runs on `ws://localhost:8080`.
+
+5. **Open the game** — open `index.html` in your browser, or serve it with any static file server.
+
+---
+
+## 🚀 Usage
+
+1. Make sure `server.js` is running.
+2. Open `index.html` in your browser.
+3. In the right panel, enter the TikTok username of the live streamer (without `@`).
+4. Click **▶ GO LIVE** to connect. The race will start automatically.
+5. Viewers can now send gifts or type chat commands to boost their country's duck!
+
+> **Note:** The streamer must be **currently live** on TikTok for the connection to work.
+
+---
+
+## 🗂️ Project Structure
+
+```
+DuckRaceGame-TikTokLive/
+├── index.html          # Main game UI and all client-side logic
+├── server.js           # Node.js WebSocket bridge to TikTok LIVE
+├── src/
+│   └── input.css       # Tailwind CSS source file
+├── tailwind.config.js  # Tailwind configuration
+├── package.json        # Dependencies and npm scripts
+└── .gitignore
+```
+
+---
+
+## ⚙️ Configuration
+
+Boost amounts and country definitions can be adjusted in `index.html`:
+
+```js
+const GIFT_BOOST = 5;    // % progress added per gift
+const CHAT_BOOST = 0.3;  // % progress added per chat command
+
+const COUNTRIES = [
+  { id: 'ph', name: 'Philippines', flag: '🇵🇭', giftId: 16757, giftName: 'Bibingka', chatCmd: ['philippines','ph','pilipinas'], ... },
+  // ... add or edit countries here
+];
+```
+
+To add a new country, add an entry to the `COUNTRIES` array with the appropriate gift ID, chat commands, flag emoji, and color values. Gift IDs can be found by logging incoming gift events from your TikTok LIVE stream.
+
+---
+
+## 🙏 Credits
+
+Built with [tiktok-live-connector](https://github.com/zerodytrash/TikTok-Live-Connector) by zerodytrash.
+
+---
+
+## 📄 License
+
+This project does not currently include a license. All rights reserved by the author unless otherwise stated.
