@@ -1,0 +1,10 @@
+export { onGift } from './tiktok/onGift';
+export { onFollow } from './tiktok/onFollow';
+export { onLike } from './tiktok/onLike';
+export { onShare } from './tiktok/onShare';
+export { onChat } from './tiktok/onChat';
+export { onJoin } from './tiktok/onJoin';
+export { onCountdownEnded } from './tntcoin/onCountdownEnded';
+export { onCountdownInterrupted } from './tntcoin/onCountdownInterrupted';
+export { onTntCoinTimerEnded } from './tntcoin/onTntCoinTimerEnded';
+export { onMaxWin } from './tntcoin/onMaxWin';
